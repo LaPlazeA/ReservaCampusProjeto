@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Reserva · ReservaCampus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="nova">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="index.html" aria-label="ReservaCampus, ir para a página inicial">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>
+        <strong>ReservaCampus</strong>
+        <small>Reserva de salas e ambientes</small>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="index.html">Ambientes</a>
+      <a href="nova.html" aria-current="page">Nova Reserva</a>
+      <a href="reservas.html">Reservas</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="pagina">
+      <h1 id="titulo-form">Nova Reserva</h1>
+      <p class="sub" id="sub-form">Preencha todos os campos para reservar um ambiente. Campos com * são obrigatórios.</p>
+      <form id="form-reserva" novalidate>
+        <input type="hidden" id="editando-id">
+
+        <div class="campo">
+          <label for="solicitante">Solicitante *</label>
+          <input type="text" id="solicitante" autocomplete="name" placeholder="Ex.: Prof. Ana Lima" required>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="ambiente">Ambiente *</label>
+            <select id="ambiente" required>
+              <option value="">Escolha um ambiente</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="data">Data *</label>
+            <input type="date" id="data" required>
+          </div>
+        </div>
+
+        <div id="ocupados" class="ocupados" aria-live="polite">
+          Escolha o ambiente e a data para ver os horários que já estão reservados.
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="inicio-h">Horário inicial * <small>(24 horas)</small></label>
+            <div class="hora" role="group" aria-label="Horário inicial">
+              <select id="inicio-h" aria-label="Hora inicial" required></select>
+              <span aria-hidden="true">:</span>
+              <select id="inicio-m" aria-label="Minuto inicial" required></select>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="fim-h">Horário final * <small>(24 horas)</small></label>
+            <div class="hora" role="group" aria-label="Horário final">
+              <select id="fim-h" aria-label="Hora final" required></select>
+              <span aria-hidden="true">:</span>
+              <select id="fim-m" aria-label="Minuto final" required></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="finalidade">Finalidade *</label>
+          <textarea id="finalidade" rows="3" placeholder="Ex.: Aula prática de Programação" required></textarea>
+        </div>
+
+        <p id="mensagem" class="erro" role="status" aria-live="polite"></p>
+
+        <div class="botoes">
+          <button type="submit" class="botao" id="btn-salvar">Reservar</button>
+          <a class="botao sec" href="reservas.html" id="link-cancelar-edicao" hidden>Cancelar edição</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a href="#conteudo">Voltar ao topo ↑</a>
+    <p>ReservaCampus · Versão 3.0 · Aisha La Plaze</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

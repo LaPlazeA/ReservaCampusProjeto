@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas · ReservaCampus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="reservas">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="index.html" aria-label="ReservaCampus, ir para a página inicial">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>
+        <strong>ReservaCampus</strong>
+        <small>Reserva de salas e ambientes</small>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="index.html">Ambientes</a>
+      <a href="nova.html">Nova Reserva</a>
+      <a href="reservas.html" aria-current="page">Reservas</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="pagina">
+      <h1>Reservas</h1>
+      <p id="aviso-pagina" class="aviso" role="status" aria-live="polite" hidden></p>
+      <div class="resumo" aria-live="polite">
+        <div class="numero"><strong id="total">0</strong><span>reservas ativas</span></div>
+        <div class="numero"><strong id="total-hoje">0</strong><span>para hoje</span></div>
+        <div class="numero"><strong id="total-canceladas">0</strong><span>canceladas</span></div>
+      </div>
+
+      <div class="filtros" role="search" aria-label="Pesquisar e filtrar reservas">
+        <div class="campo largo">
+          <label for="filtro-texto">Pesquisar</label>
+          <input type="search" id="filtro-texto" placeholder="Solicitante ou finalidade" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="filtro-ambiente">Ambiente</label>
+          <select id="filtro-ambiente">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-data">Data</label>
+          <input type="date" id="filtro-data">
+        </div>
+        <div class="campo">
+          <label for="filtro-status">Status</label>
+          <select id="filtro-status">
+            <option value="">Todos</option>
+            <option value="reservado">Reservado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <button type="button" class="botao sec" id="limpar-filtros">Limpar filtros</button>
+      </div>
+
+      <p class="sub" id="contagem-filtro"></p>
+      <div id="lista-reservas"></div>
+      <p class="acao-final"><a class="botao" href="nova.html">+ Nova reserva</a></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a href="#conteudo">Voltar ao topo ↑</a>
+    <p>ReservaCampus · Versão 3.0 · Aisha La Plaze</p>
+  </footer>
+
+  <!-- Janela de confirmação (cancelar reserva) -->
+  <dialog id="confirmar" class="modal" aria-labelledby="modal-titulo" aria-describedby="modal-texto">
+    <div class="modal-icone" aria-hidden="true">!</div>
+    <h2 id="modal-titulo">Cancelar esta reserva?</h2>
+    <p id="modal-texto"></p>
+    <p class="modal-aviso">O horário vai ficar livre para outras pessoas.</p>
+    <div class="modal-botoes">
+      <button type="button" class="botao sec" id="confirmar-nao" autofocus>Manter reserva</button>
+      <button type="button" class="botao perigo-forte" id="confirmar-sim">Sim, cancelar</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
