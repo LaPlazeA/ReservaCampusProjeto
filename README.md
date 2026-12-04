@@ -34,7 +34,12 @@ Quando as reservas são feitas em papel, conversa ou planilha solta, duas pessoa
 | Reservas | `reservas.html` | Totais, pesquisa, filtros e lista com editar e cancelar |
  
 ## Como executar
- 
+
+**online**
+1. clique no link:
+   https://laplazea.github.io/ReservaCampusProjeto/
+   
+ **localmente**
 1. Baixe ou clone o repositório.
 2. Dê dois cliques em `index.html` (abre no navegador).
 3. Pronto. Não precisa instalar nada nem ter servidor.
